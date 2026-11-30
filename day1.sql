@@ -117,3 +117,39 @@ FROM Employees e
 JOIN Departments d
 ON e.DepartmentID = d.DepartmentID
 WHERE d.DepartmentName = 'MARKETING';
+
+
+
+-- Level 4: Basic SELECT & Filtering
+-- Concepts: SELECT, WHERE, DISTINCT, ORDER BY, LIMIT
+  
+-- 21. Display all employee records.
+select * from employees;
+-- 22. Display only employee names and salaries.
+select name,salary from employees;
+
+-- 23. Find employees whose salary is greater than 50000.
+select * from employees where salary>50000;
+
+-- 24. Find employees whose age is less than 25.
+select * from employees where age<25;
+-- 25. Find employees working in Pune.
+select * from employees where city='pune';
+-- 26. Display employees whose salary is between 40000 and 60000.
+select * from employees where salary between 40000 and 60000;
+-- 27. Display employees belonging to DepartmentID 1 or 2 using IN.
+select * from employees where departmentid in(1,2);
+-- 28. Display employees who do not belong to DepartmentID 1 or 2 using NOT IN.
+select * from employees where departmentid  not in(1,2);
+-- 29. Display unique cities from the Employees table.
+select distinct city from employees;
+-- 30. Display employees in ascending order of salary.
+select * from employees 
+order by salary;
+-- 31. Display employees in descending order of age.
+select * from employees 
+order by age desc;
+-- 32. Display the top three highest-paid employees.
+select * from employees 
+order by salary desc
+limit 3;
