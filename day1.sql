@@ -153,3 +153,26 @@ order by age desc;
 select * from employees 
 order by salary desc
 limit 3;
+
+
+
+
+-- Level 5: Pattern Matching & Interview Practice
+-- Concepts: LIKE, IN, NOT IN, BETWEEN
+-- 33. Find employees whose names start with 'R'.
+select * from employees where name like 'r%';
+-- 34. Find employees whose names end with 'a'.
+select * from employees where name like '%a';
+-- 35. Find employees whose names contain 'ha'.
+select * from employees where name like '%ha%';
+-- 36. Find employees whose names have exactly five characters.
+select * from employees where length(name)=5;
+-- 37. Find employees whose salary is NOT between 30000 and 50000.
+select * from employees where salary not between 30000 and 50000;
+-- 38. Find employees whose city is either Pune or Mumbai.
+select * from employees where city in ('pune','mumbai');
+-- 39. Find employees whose names start with 'S' and whose salary is greater than 40000.
+select * from employees where name like 's%' and salary>40000;
+-- 40. Find the second employee when records are sorted by salary in descending order.
+select * from employees order by salary desc
+limit 1 offset 1;
